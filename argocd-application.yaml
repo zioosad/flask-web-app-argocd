@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask-web-app-dev
+  namespace: argocd
+spec:
+  project: flask-web-app-project
+  source:
+    repoURL: https://github.com/zioosad/flask-web-app.git
+    targetRevision: HEAD
+    path: k8s/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+

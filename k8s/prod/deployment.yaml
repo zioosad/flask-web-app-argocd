@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-web-app
+  labels:
+    app: flask-web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask-web-app
+  template:
+    metadata:
+      labels:
+        app: flask-web-app
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5000"
+    spec:
+      containers:
+      - name: flask-web-app
+        image: kiodeveloper/flask-web-app:latest
+        ports:
+        - containerPort: 5000
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+          limits:
+            cpu: "400m"
+            memory: "512Mi"
+

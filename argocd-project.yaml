@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: flask-web-app-project
+  namespace: argocd
+spec:
+  sourceRepos:
+  - https://github.com/zioosad/flask-web-app.git
+  destinations:
+  - namespace: default
+    server: https://kubernetes.default.svc
+  - namespace: default
+    server: https://<EKS_CLUSTER_ENDPOINT>
+  roles:
+  - name: developer
+    description: Role for developers
+    policies:
+    - p, proj:flask-web-app-project:developer, applications, *, flask-web-app-project/*, allow
+    - p, proj:flask-web-app-project:developer, applications, sync, flask-web-app-project/*, allow
+  - name: readonly
+    description: Read-only role
+    policies:
+    - p, proj:flask-web-app-project:readonly, applications, get, flask-web-app-project/*, allow
+
